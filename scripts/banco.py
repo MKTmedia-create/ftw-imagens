@@ -306,8 +306,10 @@ def nome_grupo(partes):
     vistos, saida = set(), []
     for p in uteis:
         for t in tokens(p):
-            if t.lower() not in vistos:
-                vistos.add(t.lower()); saida.append(t)
+            partes = [x for x in t.lower().split('-') if x]
+            if t.lower() in vistos or (len(partes) > 1 and all(x in vistos for x in partes)):
+                continue
+            vistos.add(t.lower()); vistos.update(partes); saida.append(t)
     return bonito_tokens(saida)
 
 
